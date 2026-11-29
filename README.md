@@ -72,6 +72,9 @@ O objetivo foi responder a duas perguntas:
 | 10 | [Binários, hashes e assinaturas](docs/10-binarios-hashes.md) | Tabela completa, verificação Authenticode |
 | 11 | [Metodologia e reprodução](docs/11-metodologia.md) | Ferramentas, comandos, scripts em [`scripts/`](scripts/) |
 | 12 | [Próximos passos: análise dinâmica](docs/12-analise-dinamica.md) | Como observar o `bridge.dll` em uma VM |
+| 13 | [Interior do bridge.dll](docs/13-bridge-interno.md) | Análise estática do VMProtect: hooks, protocolo, envio de pacotes, offsets |
+| 14 | [Captura do tráfego](docs/14-captura-trafego.md) | Opcodes reais do client puro (andar, atacar, skill, item) e o byte de verificação |
+| 15 | [Passo a passo](docs/15-passo-a-passo.md) | Como a automação de terceiros funciona, ponto a ponto, e como projetar uma ponte própria |
 
 ---
 
