@@ -4,6 +4,8 @@
 
 O cliente oficial só aceita conectar no IP do servidor, `172.65.175.75` (faixa da Cloudflare). Para o cliente falar com o OpenKore local sem patch no executável, **esse IP passa a existir na placa de rede do próprio PC**. Quando o cliente conecta em `172.65.175.75:2350`, quem atende é o OpenKore (via `bridge.dll`).
 
+> **Confirmado em execução (2026-11-29):** o launcher exibiu a mensagem *"O IP 172.65.175.75 não está configurado neste PC. Sem ele o bot não conecta ao jogo"* e ofereceu configurar. É o módulo `IpCheck` (item **c** abaixo) detectando a ausência do alias `XKore_hookIp` na placa. Antes de aceitar, veja [Efeitos colaterais](#efeitos-colaterais) e [Como desfazer](#como-desfazer): a mudança é persistente e global na rede do PC.
+
 ## Três implementações no pacote
 
 ### a) `Configurador de IP/script.py` + `ConfigurarIP.bat`

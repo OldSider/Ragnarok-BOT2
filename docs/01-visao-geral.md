@@ -20,6 +20,7 @@
 3. **`MainForm.InitWebAsync`** inicia o WebView2 e mapeia o host virtual `https://korelauncher.local/*` para os recursos embutidos (`ServeEmbedded`).
 4. **Licença:** `License.ResumeAsync` lê o token salvo (DPAPI). Sem licença válida, a UI mostra a tela de login (`licGate`) e nenhum bot inicia (`"Launcher sem licenca ativa: faca o login."`).
 5. **Ambiente:** `KoreEnv.Localizar` acha a pasta do OpenKore (a que tem `openkore.pl`), `AcharPerl` procura `C:\Strawberry\perl\bin\perl.exe` e `TestarXSTools` roda `perl -I src -I src/deps -e "use XSTools; 1"`. Se faltar o Perl, ele oferece `msiexec /i strawberry-perl-5.32.1.1-32bit.msi /passive /norestart ALLUSERS=1`.
+   - *Confirmado em execução (2026-11-29):* ao abrir o launcher pela primeira vez, ele solicitou a instalação do Strawberry Perl 32 bits, declarando ser necessário para o OpenKore. Coerente com a dependência de runtime Perl descrita acima.
 6. **Versão nova:** checagem de rede (`IpCheck`). Se o `XKore_hookIp` (172.65.175.75) não estiver na placa, aparece o aviso "Configurar agora".
 7. **O usuário inicia um slot.** `Slot.Start` → `Updater.SyncClientAsync` copia `bridge.dll`, `D3DX9_43.dll` e `Ragexe.exe` para o `XKore_clientDir` do perfil → `Slot.Spawn` sobe o Perl.
 8. **O OpenKore abre o cliente** (`XKore_launchClient 1`): `ragexe.exe 1rag1 -ip 172.65.175.75 -port <porta> [-autologin user pass otpseed pin char]`.
@@ -58,3 +59,24 @@ Waiting for the Ragnarok Online client to connect to X-Kore... (porta 2350)
 ```
 
 O `-autologin "-" "-" "-" "-" 0` mostra o autologin **sem credenciais**: o perfil não tinha usuário, senha, seed nem PIN configurados.
+
+### Confirmado em execução (2026-11-29)
+
+A sequência reproduziu o fluxo documentado. Pontos observados (IDs de conta, sessão e personagem
+**omitidos** por serem sensíveis):
+
+- Carga dos 16 plugins do fork e das tabelas do servertype `ROla` ([06](06-fork-openkore.md)); o
+  `eventMacro` auto-desabilita sem `control/eventMacros.txt`.
+- `Modo X-Kore inicializado` escutando em `172.65.175.75:2350`, e o client subindo com
+  `-autologin "-" "-" "-" "-" 0` — **login manual, credenciais não passaram pela linha de comando**
+  nesta execução.
+- Login → lista de servidores do mundo (Freya/Nidhogg em `lt-world-*.gnjoyamericas.com:4500`) →
+  `Esperando pelo pedido do código PIN` → `Código PIN correto` → lista de personagens.
+- Ao escolher o personagem: handoff para o **servidor de mapa** em `lt-world-1.gnjoyamericas.com:22034`
+  — a porta **22034** é a mesma da captura de [14](14-captura-trafego.md), confirmando que aquele
+  tráfego era o do servidor de mapa.
+- `Packet Parser: Unknown switch: 0C05` — o OpenKore não conhece o `0x0C05`, o mesmo opcode que a
+  `bridge.dll` usa para detectar o replay de personagem ([13 §3](13-bridge-interno.md)).
+- Já no mapa, a IA do OpenKore passou a **decidir ações sozinha**: calcular rota aleatória, atacar
+  (`Monstro Esporo`) e coletar drops — confirmando que a inteligência está no OpenKore, não na DLL
+  ([13 §6](13-bridge-interno.md)).
