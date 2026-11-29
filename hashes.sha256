@@ -1,0 +1,27 @@
+# SHA-256 dos arquivos analisados
+
+## Pacotes recebidos
+176c72198adf5005086714a62b668be60c8367529b0af61e8101ed9881e4ca07  KoreLauncher.zip
+b66a4e98a0de6a8c321e089e601adec08209df2616a3b6a15d4e4f2d065755fc  client_ragnarok.zip
+
+## Launcher
+d6aedff8ae1467a3bb80cf06795fbd999263bbaf83ff57aa9e268dc3f0f13d7a  KoreLauncher.exe (download original)
+8355ae37c6a366aed0a4c85fe0e75fa36ea9b21a2d55b6ba132928e92cb58bc1  KoreLauncher.exe (após auto-update)
+438f236645c7467ffb2ae10d86dda3d51f53af2911e83d62713ebf6d3244e705  KoreLauncher.dll (assembly, v1)
+5f4adca0999264f1578b1da8d1efe2e05af1f15a10423af106dab24636cc863e  KoreLauncher.dll (assembly, v2)
+891e73bcda19bffecc50dd6ea6ec38ec3a32ae81a9f61462ba4625a816560d14  KoreLauncherLink.pm
+
+## Pasta do jogo
+fdef29dbd7f47ce9d68973cd25346fdf4be8b6c8a0e31d44a4f45245fac7935a  Ragexe.exe
+7f62d1a66ce0c9044140387ced8c1fd285498cd0a3370e0a8afe7ecc78054538  D3DX9_43.dll
+7fb81000d077a02dc5b90983d40238068f8700d360ca9c0d026bd998b184dd51  bridge.dll
+
+## OpenKore (binários)
+1784feb9fc5b3a5397196a4c874fca6dc989372f6e06b6c38b8a23f075de09be  XSTools.dll
+5f1de734525780d8c9e13b2649b0a5c97f6c1e3970030be54fceb7f5718ca5b3  NetRedirect.dll
+147628af2952cd6d9bd1d11152f60d6ac8a97ef4c6b9a45ad094eba6aee9714b  src/auto/XSTools/XSTools.dll
+66abfaef5bb75caf81dfbcd096558b6355382a15ed1c1d2c5f52c5a6b5a46865  plugins/bridge/bridge.dll
+7e8fd2b6e33e58a5ef4f8165fae113a2f034d6d0a7cafaad6e424558ccca49b1  plugins/bridge/LatamChecksum.dll
+fd29b1e1ef1019541663515b4ebbba5341cf21660dd3069c55d514d9782c8f71  plugins/bridge/LatamChecksumPerl.dll
+a1c18fa674a6f5b03044ee3e9a0a34853dee1878146966081cd61c24171f6a87  plugins/bridge/wx-deps/auto/Win32/API/API.dll
+5d36fe3464169154c8d2d437ab368bbd54539eafee2c107dab53b1a86a658f1b  strawberry-perl-5.32.1.1-32bit.msi

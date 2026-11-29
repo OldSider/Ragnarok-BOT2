@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# nunca versionar amostras
+*.exe
+*.dll
+*.msi
+*.zip
+commit-msg.txt
+publicar-no-github.bat
+subir-para-Ragnarok-BOT2.bat
