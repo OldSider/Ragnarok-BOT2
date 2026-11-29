@@ -59,3 +59,24 @@ Waiting for the Ragnarok Online client to connect to X-Kore... (porta 2350)
 ```
 
 O `-autologin "-" "-" "-" "-" 0` mostra o autologin **sem credenciais**: o perfil não tinha usuário, senha, seed nem PIN configurados.
+
+### Confirmado em execução (2026-11-29)
+
+A sequência reproduziu o fluxo documentado. Pontos observados (IDs de conta, sessão e personagem
+**omitidos** por serem sensíveis):
+
+- Carga dos 16 plugins do fork e das tabelas do servertype `ROla` ([06](06-fork-openkore.md)); o
+  `eventMacro` auto-desabilita sem `control/eventMacros.txt`.
+- `Modo X-Kore inicializado` escutando em `172.65.175.75:2350`, e o client subindo com
+  `-autologin "-" "-" "-" "-" 0` — **login manual, credenciais não passaram pela linha de comando**
+  nesta execução.
+- Login → lista de servidores do mundo (Freya/Nidhogg em `lt-world-*.gnjoyamericas.com:4500`) →
+  `Esperando pelo pedido do código PIN` → `Código PIN correto` → lista de personagens.
+- Ao escolher o personagem: handoff para o **servidor de mapa** em `lt-world-1.gnjoyamericas.com:22034`
+  — a porta **22034** é a mesma da captura de [14](14-captura-trafego.md), confirmando que aquele
+  tráfego era o do servidor de mapa.
+- `Packet Parser: Unknown switch: 0C05` — o OpenKore não conhece o `0x0C05`, o mesmo opcode que a
+  `bridge.dll` usa para detectar o replay de personagem ([13 §3](13-bridge-interno.md)).
+- Já no mapa, a IA do OpenKore passou a **decidir ações sozinha**: calcular rota aleatória, atacar
+  (`Monstro Esporo`) e coletar drops — confirmando que a inteligência está no OpenKore, não na DLL
+  ([13 §6](13-bridge-interno.md)).
