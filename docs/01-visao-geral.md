@@ -20,6 +20,7 @@
 3. **`MainForm.InitWebAsync`** inicia o WebView2 e mapeia o host virtual `https://korelauncher.local/*` para os recursos embutidos (`ServeEmbedded`).
 4. **Licença:** `License.ResumeAsync` lê o token salvo (DPAPI). Sem licença válida, a UI mostra a tela de login (`licGate`) e nenhum bot inicia (`"Launcher sem licenca ativa: faca o login."`).
 5. **Ambiente:** `KoreEnv.Localizar` acha a pasta do OpenKore (a que tem `openkore.pl`), `AcharPerl` procura `C:\Strawberry\perl\bin\perl.exe` e `TestarXSTools` roda `perl -I src -I src/deps -e "use XSTools; 1"`. Se faltar o Perl, ele oferece `msiexec /i strawberry-perl-5.32.1.1-32bit.msi /passive /norestart ALLUSERS=1`.
+   - *Confirmado em execução (2026-11-29):* ao abrir o launcher pela primeira vez, ele solicitou a instalação do Strawberry Perl 32 bits, declarando ser necessário para o OpenKore. Coerente com a dependência de runtime Perl descrita acima.
 6. **Versão nova:** checagem de rede (`IpCheck`). Se o `XKore_hookIp` (172.65.175.75) não estiver na placa, aparece o aviso "Configurar agora".
 7. **O usuário inicia um slot.** `Slot.Start` → `Updater.SyncClientAsync` copia `bridge.dll`, `D3DX9_43.dll` e `Ragexe.exe` para o `XKore_clientDir` do perfil → `Slot.Spawn` sobe o Perl.
 8. **O OpenKore abre o cliente** (`XKore_launchClient 1`): `ragexe.exe 1rag1 -ip 172.65.175.75 -port <porta> [-autologin user pass otpseed pin char]`.
