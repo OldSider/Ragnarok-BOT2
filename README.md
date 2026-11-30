@@ -76,6 +76,7 @@ O objetivo foi responder a duas perguntas:
 | 14 | [Captura do tráfego](docs/14-captura-trafego.md) | Opcodes reais do client puro (andar, atacar, skill, item) e o byte de verificação |
 | 15 | [Passo a passo](docs/15-passo-a-passo.md) | Como a automação de terceiros funciona, ponto a ponto, e como projetar uma ponte própria |
 | 16 | [Cadeia de execução](docs/16-cadeia-de-execucao.md) | Árvore de processos e como as ações saem de forma automática (laço de IA → frame S → DLL) |
+| 17 | [Checksum LATAM](docs/17-checksum-latam.md) | ABI da DLL legível, vetores capturados, as duas rotas e o que falta para o modelo |
 
 ---
 
