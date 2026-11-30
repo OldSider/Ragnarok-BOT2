@@ -21,6 +21,19 @@ Lista completa de SHA-256: [`hashes.sha256`](../hashes.sha256).
 | `strawberry-perl-5.32.1.1-32bit.msi` | 107 MB | — | — | **SHA-256 = publicado** (npackd) | Oficial |
 | `script-launcher/*.exe`, plugins legados | — | — | — | **= upstream** | Oficiais |
 
+## Build instalada em 29/11/2026
+
+O launcher substituiu os arquivos da pasta do jogo depois da análise acima (que é da build de 27/11).
+As seções e a proteção continuam iguais; mudaram o tamanho e o hash:
+
+| Arquivo | Tamanho | SHA-256 |
+|---|---|---|
+| `bridge.dll` | 4.966.440 | `9DFC7ADBCE35B40503EF2FD8D491C52E27EE67BD8549A8690C87D3136DC6BF67` |
+| `D3DX9_43.dll` | 1.993.216 | `7F62D1A66CE0C9044140387CED8C1FD285498CD0A3370E0A8AFE7ECC78054538` |
+
+O `D3DX9_43.dll` continua sem assinatura válida e com a importação extra `bridge.dll!DLLInit`.
+A `bridge.dll` continua com `.vmp0/1/2` (VMProtect) e só o export `DLLInit`.
+
 ## Verificação Authenticode
 
 ```text

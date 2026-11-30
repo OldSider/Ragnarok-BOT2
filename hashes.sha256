@@ -25,3 +25,8 @@ fdef29dbd7f47ce9d68973cd25346fdf4be8b6c8a0e31d44a4f45245fac7935a  Ragexe.exe
 fd29b1e1ef1019541663515b4ebbba5341cf21660dd3069c55d514d9782c8f71  plugins/bridge/LatamChecksumPerl.dll
 a1c18fa674a6f5b03044ee3e9a0a34853dee1878146966081cd61c24171f6a87  plugins/bridge/wx-deps/auto/Win32/API/API.dll
 5d36fe3464169154c8d2d437ab368bbd54539eafee2c107dab53b1a86a658f1b  strawberry-perl-5.32.1.1-32bit.msi
+
+## Pasta do jogo (build de 2026-11-29, instalada pelo auto-update)
+9dfc7adbce35b40503ef2fd8d491c52e27ee67bd8549a8690c87d3136dc6bf67  bridge.dll
+7f62d1a66ce0c9044140387ced8c1fd285498cd0a3370e0a8afe7ecc78054538  D3DX9_43.dll
+
